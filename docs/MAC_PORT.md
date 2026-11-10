@@ -36,6 +36,9 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 
 ## Unreleased
 
+- `pending` · `ui` · feat: reorder top bar tabs by drag, keyboard and context menu
+  - Files: `src/lib/workspace/workspaceTabOrder.ts`, `src/components/TitleBar/useTabReorder.ts`, `src/components/TitleBar/WorkspaceTabStrip.tsx`, `src/stores/projectsStore.ts`, `src/stores/projectsStore.workspaceSlices.tabs.ts`
+  - Behavior: new store action `moveWorkspaceTab(tabId, toIndex)`, clamped so pinned tabs stay before unpinned ones. Dragging a tab past a neighbour's centre slides that neighbour aside; dropping settles the tab into its slot (instant under reduced motion). Ctrl+Shift+Left/Right and context menu items Move left / Move right move the focused tab one slot. Reopening a tab already in `workspace.tabs` now keeps its index instead of moving it to the end. No change to the persisted shape.
 - `skip` (the Mac app has its own native voice; the engine and its download are Tauri side only) · `backend` · feat(voice): move the voice engine out of the core into a separate download
   - Files: `src-tauri/src/voice_engine/mod.rs`, `src-tauri/src/voice_engine/install.rs`, `src/components/ChatView/DictationButton.tsx`
 - `pending` · `ui` · feat(chat): reload Claude plugins from the chat with /reload-plugins
