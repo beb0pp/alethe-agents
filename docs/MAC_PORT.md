@@ -44,6 +44,14 @@ Mac synced through: `v1.7.0` (`80e44a3`)
   - Behavior: new store action `moveWorkspaceTab(tabId, toIndex)`, clamped so pinned tabs stay before unpinned ones. Dragging a tab past a neighbour's centre slides that neighbour aside; dropping settles the tab into its slot (instant under reduced motion). Ctrl+Shift+Left/Right and context menu items Move left / Move right move the focused tab one slot. Reopening a tab already in `workspace.tabs` now keeps its index instead of moving it to the end. No change to the persisted shape.
 - `pending` · `ui` · fix(terminal): open the link actions menu for OSC 8 hyperlinks
   - Files: `src/components/XTermView/useXtermSession.ts`
+- `pending` · `contract` · feat(backup): carry agent transcripts in profile backups
+  - Files: `src-tauri/src/backup.rs`, `src-tauri/src/backup_sessions.rs`
+  - Contract: the backup zip gains `agent-sessions/claude/<project-dir>/<id>.jsonl` and
+    `agent-sessions/codex/<yyyy>/<mm>/<dd>/<file>.jsonl` for every `sessionId` and
+    `previousSessionIds` entry in `projects.json`. Import writes them under `~/.claude/projects`
+    and `~/.codex/sessions` (never into the profile), skips any name that could leave those roots,
+    and keeps a local copy that is the same size or longer. Reports gain `agentSessions` and
+    `agentSessionsRestored`.
 
 - `pending` · `contract` · feat(terminal): preserve pane scroll and make Claude Code fullscreen rendering optional
   - Commit: Merge pull request #322 from MarkHiarley/fix/terminal-scroll-ownership
