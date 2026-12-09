@@ -20,7 +20,7 @@ import type {
 import type { ProjectsState } from './projectsStore'
 import { clampUiZoom } from './projectsStore.constants'
 
-/** Mutators do closure do store, injetados nas slices. */
+/** Store closure mutators, injected into the slices. */
 export type SliceCtx = {
   set: StoreApi<ProjectsState>['setState']
   get: () => ProjectsState
