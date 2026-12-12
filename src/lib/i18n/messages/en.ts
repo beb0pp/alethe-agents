@@ -2932,12 +2932,14 @@ export const en = {
   'crash.resumeAgentsRunning': 'Resuming agents: {done} of {total} done.',
   'crash.resumeAgentsIntro':
     'Alethe closed while these agents were working. Resuming sends each one the message below, one at a time: Alethe opens the agent, waits for its conversation to load, then sends it. Expect a few seconds per agent.',
-  'crash.resumeAgentsAction': 'Resume {count} agent(s)',
+  'crash.resumeAgentsActionOne': 'Resume {count} agent',
+  'crash.resumeAgentsActionOther': 'Resume {count} agents',
   'crash.resumeAgentsDismiss': 'Not now',
   'crash.resumeAgentsMessage':
     'Alethe closed unexpectedly while you were working. Continue the task from where you stopped.',
   'crash.resumeAgentsDoneTitle': 'Agents resumed',
-  'crash.resumeAgentsDoneBody': 'Resume message sent to {sent} agent(s).',
+  'crash.resumeAgentsDoneBodyOne': 'Resume message sent to {sent} agent.',
+  'crash.resumeAgentsDoneBodyOther': 'Resume message sent to {sent} agents.',
   'crash.resumeAgentsPartialBody':
     'Resume message sent to {sent} of {total} agents. Open the others to continue them by hand.',
 

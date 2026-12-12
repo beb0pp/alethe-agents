@@ -61,10 +61,17 @@ export function CrashResumeModal() {
     phase === 'running'
       ? t('crash.resumeAgentsRunning', { done: finished, total })
       : phase === 'done'
-        ? t(sent === total ? 'crash.resumeAgentsDoneBody' : 'crash.resumeAgentsPartialBody', {
-            sent,
-            total,
-          })
+        ? t(
+            sent !== total
+              ? 'crash.resumeAgentsPartialBody'
+              : sent === 1
+                ? 'crash.resumeAgentsDoneBodyOne'
+                : 'crash.resumeAgentsDoneBodyOther',
+            {
+              sent,
+              total,
+            },
+          )
         : null
 
   const footer =
@@ -79,7 +86,9 @@ export function CrashResumeModal() {
           onClick={() => void start()}
           data-autofocus=""
         >
-          {t('crash.resumeAgentsAction', { count: total })}
+          {t(total === 1 ? 'crash.resumeAgentsActionOne' : 'crash.resumeAgentsActionOther', {
+            count: total,
+          })}
         </button>
       </>
     ) : (

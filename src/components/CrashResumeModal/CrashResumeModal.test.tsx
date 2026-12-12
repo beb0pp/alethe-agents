@@ -51,7 +51,13 @@ describe('CrashResumeModal', () => {
     expect(within(rows[0]).getByText('C:\\repo\\risk')).toBeTruthy()
     expect(within(rows[1]).getByText('Vigia')).toBeTruthy()
     expect(screen.queryByText('Queued')).toBeNull()
-    expect(screen.getByRole('button', { name: 'Resume 2 agent(s)' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Resume 2 agents' })).toBeTruthy()
+  })
+
+  it('names a single agent in the singular', () => {
+    useCrashResumeStore.setState({ rows: useCrashResumeStore.getState().rows.slice(0, 1) })
+    render(<CrashResumeModal />)
+    expect(screen.getByRole('button', { name: 'Resume 1 agent' })).toBeTruthy()
   })
 
   it('shows each agent status while the messages go out one at a time, then the summary', async () => {
@@ -65,7 +71,7 @@ describe('CrashResumeModal', () => {
     })
     render(<CrashResumeModal />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Resume 2 agent(s)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Resume 2 agents' }))
     const rows = screen.getAllByRole('listitem')
     expect(within(rows[0]).getByText('Sending')).toBeTruthy()
     expect(within(rows[1]).getByText('Queued')).toBeTruthy()
