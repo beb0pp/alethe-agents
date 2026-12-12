@@ -2577,11 +2577,13 @@ export const zhCN: Record<MessageKey, string> = {
   'crash.resumeAgentsRunning': '正在恢复智能体：已完成 {done}/{total}。',
   'crash.resumeAgentsIntro':
     'Alethe 在这些智能体工作时关闭了。恢复会逐个向它们发送下面的消息：Alethe 打开智能体，等待其对话加载完成后再发送。每个智能体需要几秒钟。',
-  'crash.resumeAgentsAction': '恢复 {count} 个智能体',
+  'crash.resumeAgentsActionOne': '恢复 {count} 个智能体',
+  'crash.resumeAgentsActionOther': '恢复 {count} 个智能体',
   'crash.resumeAgentsDismiss': '暂不',
   'crash.resumeAgentsMessage': 'Alethe 在你工作时意外关闭。请从中断的地方继续任务。',
   'crash.resumeAgentsDoneTitle': '智能体已恢复',
-  'crash.resumeAgentsDoneBody': '已向 {sent} 个智能体发送恢复消息。',
+  'crash.resumeAgentsDoneBodyOne': '已向 {sent} 个智能体发送恢复消息。',
+  'crash.resumeAgentsDoneBodyOther': '已向 {sent} 个智能体发送恢复消息。',
   'crash.resumeAgentsPartialBody':
     '已向 {total} 个智能体中的 {sent} 个发送恢复消息。请手动打开其余的智能体继续。',
   /* ---- app update ---- */

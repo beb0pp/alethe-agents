@@ -87,7 +87,11 @@ export const useCrashResumeStore = create<CrashResumeState>((set, get) => ({
       title: translate(locale, 'crash.resumeAgentsDoneTitle'),
       body:
         sent === total
-          ? translate(locale, 'crash.resumeAgentsDoneBody', { sent })
+          ? translate(
+              locale,
+              sent === 1 ? 'crash.resumeAgentsDoneBodyOne' : 'crash.resumeAgentsDoneBodyOther',
+              { sent },
+            )
           : translate(locale, 'crash.resumeAgentsPartialBody', { sent, total }),
     })
   },

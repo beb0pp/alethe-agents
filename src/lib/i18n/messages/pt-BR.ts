@@ -2950,12 +2950,14 @@ export const ptBR: Record<MessageKey, string> = {
   'crash.resumeAgentsRunning': 'Retomando agentes: {done} de {total} concluídos.',
   'crash.resumeAgentsIntro':
     'O Alethe fechou enquanto estes agentes trabalhavam. Retomar envia a mensagem abaixo para cada um, um de cada vez: o Alethe abre o agente, espera a conversa carregar e envia. Leva alguns segundos por agente.',
-  'crash.resumeAgentsAction': 'Retomar {count} agente(s)',
+  'crash.resumeAgentsActionOne': 'Retomar {count} agente',
+  'crash.resumeAgentsActionOther': 'Retomar {count} agentes',
   'crash.resumeAgentsDismiss': 'Agora não',
   'crash.resumeAgentsMessage':
     'O Alethe fechou de repente enquanto você trabalhava. Continue a tarefa de onde parou.',
   'crash.resumeAgentsDoneTitle': 'Agentes retomados',
-  'crash.resumeAgentsDoneBody': 'Mensagem de retomada enviada a {sent} agente(s).',
+  'crash.resumeAgentsDoneBodyOne': 'Mensagem de retomada enviada a {sent} agente.',
+  'crash.resumeAgentsDoneBodyOther': 'Mensagem de retomada enviada a {sent} agentes.',
   'crash.resumeAgentsPartialBody':
     'Mensagem de retomada enviada a {sent} de {total} agentes. Abra os outros para continuar manualmente.',
 
