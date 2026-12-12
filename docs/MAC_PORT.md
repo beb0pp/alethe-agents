@@ -36,6 +36,11 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 
 ## Unreleased
 
+- `pending` · `ui` · feat(crash): offer to resume the agents that were working when Alethe crashed
+  - Files: `src/lib/crashResume/workingAgents.ts`, `src/lib/crashResume/resumeAgents.ts`, `src/components/CrashResumeModal/index.tsx`
+- `pending` · `contract` · fix(grids): drop the grid list when its last named grid is deleted
+  - Files: `src/lib/projectGrids.ts`, `src/stores/projectsStore.workspaceSlices.ts`
+  - Contract: `projects.json` never stores `grids: []`; a project without named grids omits `grids`, and loading treats an empty list as absent.
 - `pending` · `contract` · fix: keep a tab's earlier chats and reopen them on a claim conflict
   - Files: `src/lib/sessionLineage.ts`, `src/stores/projectsStore.slices.ts`, `src/components/XTermView/useXtermSession.ts`, `src/components/modals/RecentChatsModal.tsx`
   - Contract: additive optional `previousSessionIds` (string[], newest first, at most 10) on each sub-tab in `projects.json`; absent means none, no migration. Changing a tab's conversation id puts the old one at the front and drops the new one from the list; moving the tab to a worktree or resetting its runtime clears it. When the saved conversation is already claimed by another pane at launch, resume the first entry not claimed (the orphan check still applies) instead of starting fresh. Recent chats orders this tab's current chat first, then `previousSessionIds`, then the rest.

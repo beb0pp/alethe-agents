@@ -12,6 +12,11 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
 
 ### Added
 
+- **Resume agents after a crash.** When Alethe closes unexpectedly (a crash, a power cut, a forced
+  shutdown) while agents are working, the next launch opens a list of the interrupted agents with
+  their project and folder, and the message they will get. Resume sends it to each one in turn,
+  showing whether each agent was notified or failed, and ends with a summary. Idle agents are left
+  alone, and nothing is sent until you choose Resume.
 - **Terminal chat history.** Each agent tab remembers the chats it held before the current one.
   Recent chats lists this terminal's current chat first, then its earlier ones, each tagged, and
   shows the full date and time on hover.
@@ -26,6 +31,8 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
 
 ### Fixed
 
+- Projects load again after the last named grid of a project is deleted. Deleting it left an
+  empty grid list that made the next launch fail to read projects and open the first-run screen.
 - **A tab no longer loses its chat when another tab holds the same one.** Opening a chat from
   another tab with `/resume` left both tabs on it; on the next start one of them opened an empty chat.
   That tab now reopens the chat it had before.
