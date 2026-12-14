@@ -19,6 +19,11 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
   the tabs pick up their chats there. A longer copy already on that computer is kept, and a
   transcript that cannot be written (for example, one an agent has open) is skipped instead of
   stopping the import. Projects must sit at the same paths on both computers.
+- **Suspend idle agents (opt-in).** Preferences › Terminal › Memory monitoring can end Claude Code
+  and Codex tabs that printed nothing for a set time (15 minutes by default) outside the pane you
+  are in, freeing the 300–600 MB each one holds. The pane says it was suspended to free memory, and
+  Resume picks up the same conversation. Shells, working agents and planners with running workers
+  are never touched; when memory runs low, the 5-minute limit applies. Off unless you turn it on.
 
 ### Changed
 
