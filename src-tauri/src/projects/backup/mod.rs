@@ -15,6 +15,9 @@ use zip::{CompressionMethod, ZipArchive, ZipWriter};
 use crate::projects::profiles::profile_data_dir_for_id;
 use crate::system::paths::{activity_stats_file_path, app_data_dir};
 
+mod agent_sessions;
+use agent_sessions::SessionRoots;
+
 const MANIFEST_NAME: &str = "alethe-backup.json";
 const MANIFEST_FORMAT: u32 = 1;
 const IMAGE_FIELDS: &[&str] = &["iconUrl", "profileImageUrl"];
@@ -27,6 +30,8 @@ const IMAGE_USER_AGENT: &str = "Mozilla/5.0 (compatible; Alethe backup)";
 pub struct BackupExtras {
     #[serde(default)]
     local_storage: BTreeMap<String, String>,
+    #[serde(default)]
+    include_agent_sessions: bool,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -35,6 +40,7 @@ pub struct BackupReport {
     skipped: Vec<String>,
     embedded_images: usize,
     image_links_kept: Vec<String>,
+    agent_sessions: usize,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -42,6 +48,8 @@ pub struct BackupReport {
 pub struct ImportReport {
     local_storage: BTreeMap<String, String>,
     profile_name: Option<String>,
+    agent_sessions_restored: usize,
+    agent_sessions_skipped: Vec<String>,
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
@@ -71,6 +79,7 @@ struct ExportContext {
     profile_name: Option<String>,
     local_storage: BTreeMap<String, String>,
     images: EmbeddedImages,
+    sessions: SessionRoots,
 }
 
 #[tauri::command]
@@ -144,6 +153,11 @@ async fn export_profile_dir(
         profile_name,
         local_storage: extras.local_storage,
         images: download_images(urls).await,
+        sessions: if extras.include_agent_sessions {
+            SessionRoots::host()
+        } else {
+            SessionRoots::default()
+        },
     };
     run_blocking("export_backup", move || {
         export_backup_from_dir(dir, target_path, context)
@@ -309,6 +323,13 @@ fn export_backup_from_dir(
         opts,
         &context.images.by_url,
         &mut report,
+    )?;
+    report.agent_sessions = agent_sessions::add_to_zip(
+        &mut zip,
+        &source_root,
+        &context.sessions,
+        opts,
+        &mut report.skipped,
     )?;
 
     let manifest = BackupManifest {
@@ -515,6 +536,8 @@ fn import_backup_inner(app: AppHandle, source_path: String) -> Result<ImportRepo
         return Err("backup_missing_projects".to_string());
     }
     let manifest = read_manifest(&mut archive);
+    let session_roots = SessionRoots::host();
+    let mut report = ImportReport::default();
 
     // State that the backup does not carry must not survive the import.
     let scrollback = dir.join("scrollback");
@@ -529,6 +552,20 @@ fn import_backup_inner(app: AppHandle, source_path: String) -> Result<ImportRepo
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;
         let entry_name = entry.name().to_string();
+
+        // Agent transcripts go back to the agents' own homes, never into the profile.
+        if agent_sessions::is_session_entry(&entry_name) {
+            let size = entry.size();
+            // Skip, never abort: the profile is already half-written at this point.
+            match agent_sessions::restore_entry(&session_roots, &entry_name, size, &mut entry) {
+                Ok(restored) => report.agent_sessions_restored += usize::from(restored),
+                Err(error) => report
+                    .agent_sessions_skipped
+                    .push(format!("{entry_name} ({error})")),
+            }
+            let _ = read_remaining(&mut entry);
+            continue;
+        }
 
         // Legacy WebView caches stay out, and no path may escape the profile directory.
         if is_runtime_archive_entry(&entry_name)
@@ -562,7 +599,6 @@ fn import_backup_inner(app: AppHandle, source_path: String) -> Result<ImportRepo
         &crate::system::secure_store::OsSecretStore,
     )?;
 
-    let mut report = ImportReport::default();
     if let Some(manifest) = manifest {
         report.local_storage = manifest.local_storage;
         if let Some(name) = manifest.profile_name.filter(|name| !name.trim().is_empty()) {
