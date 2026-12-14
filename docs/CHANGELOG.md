@@ -1393,6 +1393,9 @@ Blocked-agent dots now breathe by scaling and fading the dot itself instead of g
   terminals behave normally again.
 - **Smoother plugins that follow terminals.** Plugins watching terminal sessions are notified only
   when a session actually changes.
+- **Clickable agent links.** Links that agents print as terminal hyperlinks (OSC 8, shown with a
+  dashed underline, as Claude Code now does) open the link actions menu again; clicking them used
+  to do nothing.
 - ai-memory installs accept Unix archives with a root directory entry, find manually installed
   binaries outside the app PATH, and avoid duplicating Claude Code capture hooks already configured.
 - **Light terminal contrast.** Light themes, including plugin themes, enforce a WCAG-AA contrast
