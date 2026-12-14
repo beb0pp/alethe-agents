@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react'
 
+import { CRASH_RESUME_MODAL } from '../../stores/crashResumeStore'
 import { ContributedModals } from '../ContributedModals'
+import { CrashResumeModal } from '../CrashResumeModal'
 import { ErrorBoundary } from '../ErrorBoundary'
 import * as Modals from './lazyModals'
 import { ModalSlot, OnboardingSlot } from './ModalSlot'
@@ -95,6 +97,9 @@ export function AppModals(): ReactElement {
       </ModalSlot>
       <ModalSlot kind="handoff">
         <Modals.HandoffModal />
+      </ModalSlot>
+      <ModalSlot kind={CRASH_RESUME_MODAL}>
+        <CrashResumeModal />
       </ModalSlot>
       <ModalSlot kind="mcpManager" keepMounted>
         <Modals.McpManagerModal />

@@ -28,6 +28,7 @@ import { useCliOpenRequests } from './hooks/useCliOpenRequests'
 import { useCloseConfirmation } from './hooks/useCloseConfirmation'
 import { useCloudSync } from './hooks/useCloudSync'
 import { useCodexSessionBridge } from './hooks/useCodexSessionBridge'
+import { useCrashRecovery } from './hooks/useCrashRecovery'
 import { useDiscordPresence } from './hooks/useDiscordPresence'
 import { useIdleAgentSuspend } from './hooks/useIdleAgentSuspend'
 import { useKeybindings } from './hooks/useKeybindings'
@@ -158,6 +159,7 @@ export default function App() {
   useCloseConfirmation()
   useResourceSupervisor(hydrated)
   useIdleAgentSuspend(hydrated)
+  useCrashRecovery(hydrated)
   useAgentBrowserOffers(playwrightEnabled)
   useAgentHookBridge()
   useCodexSessionBridge()

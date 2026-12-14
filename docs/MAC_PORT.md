@@ -237,6 +237,8 @@ Mac synced through: `v1.7.0` (`80e44a3`)
   - Files: `src-tauri/src/ai_memory.rs`, `src-tauri/src/router9.rs`, `src-tauri/src/router9_remote.rs`, `src-tauri/src/cli_shim.rs`, `src-tauri/src/remote/commands.rs`, `src-tauri/src/planning.rs`, `src-tauri/src/plugins.rs`
 - `pending` · `ui` · fix(settings): fall back to Account for a hidden page, give up on a missing search target, and keep the opacity slider from re-rendering the app
   - Files: `src/components/modals/PreferencesModal.tsx`, `src/components/modals/preferences/useSettingTarget.ts`, `src/hooks/useWindowOpacitySync.ts`
+- `pending` · `ui` · feat(crash): offer to resume the agents that were working when Alethe crashed
+  - Files: `src/lib/crashResume/workingAgents.ts`, `src/lib/crashResume/resumeAgents.ts`, `src/components/CrashResumeModal/index.tsx`
 - `skip` (Linux only; the Mac app ends its own process trees) · `platform` · perf(process-tree): end processes with kill(2) on Linux instead of spawning kill
   - Files: `src-tauri/src/process_tree.rs`
 - `pending` · `backend` · perf(process-tree): write the PTY roots registry once per burst of changes
