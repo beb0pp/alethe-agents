@@ -2257,6 +2257,8 @@ export const en = {
   'ui.titlebar.removeNameFromTopbar': 'Remove {name} from topbar',
   'ui.titlebar.pinTab': 'Pin tab',
   'ui.titlebar.unpinTab': 'Unpin tab',
+  'ui.titlebar.moveTabLeft': 'Move left',
+  'ui.titlebar.moveTabRight': 'Move right',
   'ui.titlebar.pinnedTab': 'Pinned',
   'ui.titlebar.openMemoryAnalytics': 'Open memory analytics',
   'ui.titlebar.stallPill': 'Froze {seconds} s',
@@ -3020,6 +3022,14 @@ export const en = {
   'crash.resumeAgentsDoneBodyOther': 'Resume message sent to {sent} agents.',
   'crash.resumeAgentsPartialBody':
     'Resume message sent to {sent} of {total} agents. Open the others to continue them by hand.',
+  /* ---- voice engine ---- */
+  'voiceEngine.downloadingTitle': 'Downloading the voice engine',
+  'voiceEngine.downloadingBody':
+    'Voice plugins need it. This happens once and takes about a minute.',
+  'voiceEngine.readyTitle': 'Voice engine ready',
+  'voiceEngine.readyBody': 'Voice plugins can listen and speak now.',
+  'voiceEngine.failedTitle': 'Could not set up the voice engine',
+  'voiceEngine.failedBody': 'Voice stays off until it installs. Reason: {error}',
 
   /* ---- app update ---- */
   'update.chipLabel': 'Update available',
@@ -4886,6 +4896,14 @@ export const en = {
   'chatMode.slash.permissions': 'Change what it may do without asking',
   'chatMode.slash.plan': 'Plan first, without editing (plan mode)',
   'chatMode.slash.tools': 'Show MCP servers and subagents in the chat',
+  'chatMode.slash.reloadPlugins': 'Reload plugins in this chat',
+  'chatMode.slash.pluginsReloaded': 'Plugins reloaded',
+  'chatMode.slash.pluginsActive': '{count} plugins active',
+  'chatMode.slash.pluginsWithErrors': '{count} plugins active, {errors} failed to load',
+  'chatMode.slash.pluginsNextMessage':
+    'The list is up to date. This chat loads them with its next message.',
+  'chatMode.slash.pluginsFailed': 'Could not reload plugins',
+  'chatMode.slash.pluginsBusy': 'Claude is still working. Try again when it finishes.',
   'chatMode.slash.resume': 'Open an earlier conversation in this pane',
   'chatMode.slash.rename': 'Rename this conversation',
   'chatMode.slash.renameHint': '<name>',

@@ -24,15 +24,35 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
   are in, freeing the 300–600 MB each one holds. The pane says it was suspended to free memory, and
   Resume picks up the same conversation. Shells, working agents and planners with running workers
   are never touched; when memory runs low, the 5-minute limit applies. Off unless you turn it on.
+- **Reorder top bar tabs.** Drag a tab in the top bar to a new place, like browser tabs: the
+  others slide aside and the tab settles where it is dropped. Ctrl+Shift+Left/Right and the tab's
+  context menu (Move left / Move right) do the same from the keyboard. Pinned tabs stay before the
+  others. Opening a project that is already in the bar keeps its place instead of moving it last.
+- **`/reload-plugins` in the chat.** Claude chats now offer `/reload-plugins`: it reloads the
+  plugins of the running conversation and refreshes its commands, subagents and MCP servers,
+  without restarting the chat.
 
 ### Changed
 
+- **Voice is now a separate download, used only by voice plugins.** Speech recognition, text to
+  speech and model downloads moved out of Alethe into a separate voice engine
+  ([`Kc1t/alethe-voice-engine`](https://github.com/Kc1t/alethe-voice-engine)). Alethe downloads it
+  the first time a voice plugin needs it, checks its signature, and shows a notice while it does.
+  The engine runs only while voice is in use and closes after 10 idle minutes, so Alethe is about
+  29 MB smaller and uses about 20 MB less memory when nobody speaks. The microphone button in the
+  chat composer shows only when a voice plugin is enabled.
 - **Links in chat.** Links in chat replies now stand out in the theme's accent color with a hover
   highlight and an arrow on web links. Clicking one opens the same actions menu as terminal links
   (open in grid, open in app, open in browser, copy); Ctrl+click opens it straight in the browser.
 
 ### Fixed
 
+- Restarting a Claude terminal that was stopped before its first message no longer fails with
+  "No conversation found with session ID"; it opens again as an empty conversation.
+- Switching workspace tabs no longer sends a chat back to its first message; it stays at the end,
+  or where you were reading.
+- The notice shown when Ctrl+C force-stops a terminal now appears below the program's last screen
+  instead of on top of it.
 - PTY sessions now report an error when a requested project folder is unavailable instead of
   starting in the user's home directory.
 

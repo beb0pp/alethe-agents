@@ -2295,6 +2295,8 @@ export const ptBR: Record<MessageKey, string> = {
   'ui.titlebar.removeNameFromTopbar': 'Remover {name} da topbar',
   'ui.titlebar.pinTab': 'Fixar tab',
   'ui.titlebar.unpinTab': 'Desafixar tab',
+  'ui.titlebar.moveTabLeft': 'Mover para a esquerda',
+  'ui.titlebar.moveTabRight': 'Mover para a direita',
   'ui.titlebar.pinnedTab': 'Fixada',
   'ui.titlebar.openMemoryAnalytics': 'Abrir analytics de memória',
   'ui.titlebar.stallPill': 'Travou {seconds} s',
@@ -3059,6 +3061,14 @@ export const ptBR: Record<MessageKey, string> = {
   'crash.resumeAgentsDoneBodyOther': 'Mensagem de retomada enviada a {sent} agentes.',
   'crash.resumeAgentsPartialBody':
     'Mensagem de retomada enviada a {sent} de {total} agentes. Abra os outros para continuar manualmente.',
+  /* ---- voice engine ---- */
+  'voiceEngine.downloadingTitle': 'Baixando o motor de voz',
+  'voiceEngine.downloadingBody':
+    'Os plugins de voz precisam dele. Isso acontece uma vez e leva cerca de um minuto.',
+  'voiceEngine.readyTitle': 'Motor de voz pronto',
+  'voiceEngine.readyBody': 'Os plugins de voz já podem ouvir e falar.',
+  'voiceEngine.failedTitle': 'Não deu para instalar o motor de voz',
+  'voiceEngine.failedBody': 'A voz fica desligada até ele instalar. Motivo: {error}',
 
   /* ---- app update ---- */
   'update.chipLabel': 'Atualização disponível',
@@ -4944,6 +4954,15 @@ export const ptBR: Record<MessageKey, string> = {
   'chatMode.slash.permissions': 'Mudar o que ele pode fazer sem perguntar',
   'chatMode.slash.plan': 'Planejar antes, sem editar (modo plano)',
   'chatMode.slash.tools': 'Mostrar servidores MCP e subagentes no chat',
+  'chatMode.slash.reloadPlugins': 'Recarregar os plugins neste chat',
+  'chatMode.slash.pluginsReloaded': 'Plugins recarregados',
+  'chatMode.slash.pluginsActive': '{count} plugins ativos',
+  'chatMode.slash.pluginsWithErrors': '{count} plugins ativos, {errors} falharam ao carregar',
+  'chatMode.slash.pluginsNextMessage':
+    'A lista está atualizada. Este chat carrega os plugins na próxima mensagem.',
+  'chatMode.slash.pluginsFailed': 'Não foi possível recarregar os plugins',
+  'chatMode.slash.pluginsBusy':
+    'O Claude ainda está trabalhando. Tente de novo quando ele terminar.',
   'chatMode.slash.resume': 'Abrir uma conversa anterior neste painel',
   'chatMode.slash.rename': 'Renomear esta conversa',
   'chatMode.slash.renameHint': '<nome>',

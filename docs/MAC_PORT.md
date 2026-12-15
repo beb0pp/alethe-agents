@@ -39,6 +39,17 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 - `pending` · `contract` · feat(resources): suspend idle agents after a set time, opt-in
   - Files: `src/lib/pty/idleAgentSuspend.ts`, `src/hooks/useIdleAgentSuspend.ts`, `src/components/modals/preferences/IdleAgentSuspendSetting.tsx`, `src/components/TerminalPane/ExitedOverlay.tsx`
   - Contract: new preference `idleAgentSuspendMinutes` (0 = off, else 5–240 in steps of 5; default 0). Once a minute, a Claude Code or Codex tab with a `sessionId`, not focused, not `working`, not a planner with queued or running jobs, past a 2-minute spawn grace and quiet for that long is suspended through `suspend_pty`; a memory relief event applies a 5-minute limit.
+- `pending` · `ui` · feat: reorder top bar tabs by drag, keyboard and context menu
+  - Files: `src/lib/workspace/workspaceTabOrder.ts`, `src/components/TitleBar/useTabReorder.ts`, `src/components/TitleBar/WorkspaceTabStrip.tsx`, `src/stores/projectsStore.ts`, `src/stores/projectsStore.workspaceSlices.tabs.ts`
+  - Behavior: new store action `moveWorkspaceTab(tabId, toIndex)`, clamped so pinned tabs stay before unpinned ones. Dragging a tab past a neighbour's centre slides that neighbour aside; dropping settles the tab into its slot (instant under reduced motion). Ctrl+Shift+Left/Right and context menu items Move left / Move right move the focused tab one slot. Reopening a tab already in `workspace.tabs` now keeps its index instead of moving it to the end. No change to the persisted shape.
+- `skip` (the Mac app has its own native voice; the engine and its download are Tauri side only) · `backend` · feat(voice): move the voice engine out of the core into a separate download
+  - Files: `src-tauri/src/voice_engine/mod.rs`, `src-tauri/src/voice_engine/install.rs`, `src/components/ChatView/DictationButton.tsx`
+- `pending` · `ui` · feat(chat): reload Claude plugins from the chat with /reload-plugins
+  - Files: `src/lib/chat/reloadPlugins.ts`, `src/components/ChatView/reloadPluginsCommand.ts`
+- `skip` (web view DOM order; SwiftUI keeps its own scroll state) · `ui` · fix(workspace): keep the chat scroll position when switching tabs
+  - Files: `src/components/WorkspaceView/workspaceSurface.ts`
+- `pending` · `ui` · fix(terminals): restart a Claude terminal that never saved its conversation
+  - Files: `src/lib/agents/agentRelaunch.ts`, `src/components/XTermView/terminalKeyHandler.ts`
 - `pending` · `backend` · fix(pty): reject an unusable requested working directory
   - Files: `src-tauri/src/pty/cwd/mod.rs`, `src-tauri/src/system/wsl/path_dir.rs`, `src/components/XTermView/launchFailure.ts`, `TerminalRegistry.swift`
   - Mac port: validate the requested CWD before ending the existing session or clearing its scrollback, so a failed restart preserves the current session.
