@@ -5,8 +5,8 @@ import type {
   PluginMarketSort,
   PluginMarketSource,
   PluginMarketStatus,
-} from '../../lib/pluginMarket'
-import styles from './PluginsSidebar.module.css'
+} from '../../lib/plugins/pluginMarket'
+import styles from './PluginMarketFilters.module.css'
 
 export function PluginMarketFilters({
   query,

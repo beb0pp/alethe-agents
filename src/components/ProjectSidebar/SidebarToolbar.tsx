@@ -1,10 +1,10 @@
-import { Files, Folder, Home, Plus, Search, Settings, SquareTerminal } from 'lucide-react'
+import { Files, Folder, Plus, Search, Settings, SquareTerminal } from 'lucide-react'
 
 import { useT } from '../../lib/i18n'
 import { sidebarTabLabel } from '../../lib/plugins'
-import { useSidebarViews } from '../../lib/viewPlacement'
+import { useSidebarViews } from '../../lib/sidebar/viewPlacement'
 import { useUiStore } from '../../stores/uiStore'
-import styles from './ProjectSidebar.module.css'
+import styles from './SidebarToolbar.module.css'
 
 export function SidebarToolbar({ activeProjectId }: { activeProjectId: string | null }) {
   const t = useT()
@@ -17,21 +17,6 @@ export function SidebarToolbar({ activeProjectId }: { activeProjectId: string | 
   return (
     <>
       <div className={styles.sidebarToolbar} aria-label={t('ui.sidebar.navigation')}>
-        <button
-          type="button"
-          className={`${styles.toolbarButton} ${activeView === 'home' ? styles.toolbarButtonActive : ''}`}
-          onClick={() => {
-            if (sidebarTab === 'chat') setSidebarTab('projects')
-            if (activeView !== 'home') {
-              setActiveView('home')
-            }
-          }}
-          title={t('ui.sidebar.homeTitle', { shortcut: 'Ctrl+Shift+H' })}
-          aria-label={t('ui.sidebar.home')}
-        >
-          <Home size={14} />
-        </button>
-        <span className={styles.toolbarDivider} />
         <button
           type="button"
           aria-label={t('ui.sidebar.projects')}
@@ -65,11 +50,8 @@ export function SidebarToolbar({ activeProjectId }: { activeProjectId: string | 
               type="button"
               aria-label={label}
               title={label}
-              className={`${styles.toolbarButton} ${activeView !== 'home' && sidebarTab === tab.id ? styles.toolbarButtonActive : ''}`}
-              onClick={() => {
-                setSidebarTab(tab.id)
-                setActiveView('workspace')
-              }}
+              className={`${styles.toolbarButton} ${sidebarTab === tab.id ? styles.toolbarButtonActive : ''}`}
+              onClick={() => setSidebarTab(tab.id)}
             >
               <TabIcon size={14} />
             </button>
@@ -89,7 +71,7 @@ export function SidebarToolbar({ activeProjectId }: { activeProjectId: string | 
           type="button"
           className={`${styles.toolbarButton} ${styles.toolbarCreateButton}`}
           onClick={() => openModal('newProject')}
-          title={t('ui.sidebar.newProjectTitle', { shortcut: 'Ctrl+Shift+P' })}
+          title={t('ui.sidebar.newProjectTitle', { shortcut: 'Ctrl+Alt+P' })}
           aria-label={t('ui.sidebar.newProject')}
         >
           <Plus size={15} />
