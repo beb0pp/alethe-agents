@@ -1935,6 +1935,7 @@ export const zhCN: Partial<Record<MessageKey, string>> = {
   'ui.titlebar.removeFromTopbar': '从顶部栏移除',
   'ui.titlebar.removeNameFromTopbar': '从顶部栏移除 {name}',
   'ui.titlebar.pinTab': '固定标签',
+  'ui.titlebar.renameTab': '重命名标签',
   'ui.titlebar.unpinTab': '取消固定标签',
   'ui.titlebar.moveTabLeft': '左移',
   'ui.titlebar.moveTabRight': '右移',
@@ -2233,6 +2234,9 @@ export const zhCN: Partial<Record<MessageKey, string>> = {
   'ui.sidebar.confirmDeleteGroupCascade':
     '是否删除群组“{name}”及其中的{count}个项目？此操作不可撤销。',
   'ui.sidebar.rename': '重命名',
+  'ui.sidebar.openPickedTogether': '在新标签中一起打开这 {count} 个聊天',
+  'ui.sidebar.addPickedToCurrent': '将这 {count} 个聊天添加到当前视图',
+  'ui.sidebar.clearPicked': '清除选择',
   'ui.sidebar.hideFromSplit': '关闭拆分并停止伪终端',
   'ui.sidebar.showInSplit': '以分屏显示',
   'ui.sidebar.minimizeTerminal': '最小化（在后台继续运行）',

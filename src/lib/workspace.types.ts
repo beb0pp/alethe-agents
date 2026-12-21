@@ -321,6 +321,12 @@ export type WorkspaceContainer = {
   collapsed: boolean
 }
 
+/** A pane named by its project, as picked in the sidebar. */
+export type WorkspacePaneRef = {
+  projectId: string
+  terminalId: string
+}
+
 export type WorkspaceRecentTab = {
   kind: 'project' | 'group'
   id: string
@@ -344,6 +350,8 @@ export type WorkspaceTab = {
   sourceId?: string
   sourceProjectId?: string
   label: string
+  /** A name the user gave the tab; shown instead of `label`, which follows the tab's contents. */
+  customLabel?: string
   color?: string
   iconUrl?: string
 

@@ -2258,6 +2258,7 @@ export const en = {
   'ui.titlebar.removeFromTopbar': 'Remove from topbar',
   'ui.titlebar.removeNameFromTopbar': 'Remove {name} from topbar',
   'ui.titlebar.pinTab': 'Pin tab',
+  'ui.titlebar.renameTab': 'Rename tab',
   'ui.titlebar.unpinTab': 'Unpin tab',
   'ui.titlebar.moveTabLeft': 'Move left',
   'ui.titlebar.moveTabRight': 'Move right',
@@ -2569,6 +2570,9 @@ export const en = {
   'ui.sidebar.confirmDeleteGroupCascade':
     'Delete group "{name}" and the {count} project(s) inside? This can\'t be undone.',
   'ui.sidebar.rename': 'Rename',
+  'ui.sidebar.openPickedTogether': 'Open {count} chats together in a new tab',
+  'ui.sidebar.addPickedToCurrent': 'Add {count} chats to the current view',
+  'ui.sidebar.clearPicked': 'Clear selection',
   'ui.sidebar.hideFromSplit': 'Close split and stop PTY',
   'ui.sidebar.showInSplit': 'Show in split',
   'ui.sidebar.minimizeTerminal': 'Minimize (keep running in the background)',

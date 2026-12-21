@@ -33,6 +33,26 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
   Recent chats lists this terminal's current chat first, then its earlier ones, each tagged, and
   shows the full date and time on hover.
 
+- **Rename a top-bar tab.** Double-click a tab, or choose Rename tab in its menu, to give it your
+  own name, such as a tab that brings together chats from two projects. The name stays when chats
+  are added to the tab; clear it to go back to the automatic name.
+- **Open chats from several projects together.** Ctrl+click (Cmd+click on a Mac keyboard) chats in
+  the sidebar to pick them, from any project, then right-click one of them to open them together in
+  a new tab, with just those chats in one grid, or to add them to the current view. A plain click
+  clears the picks.
+- **Message outline in chat.** A long chat shows one short line per message you sent along its right
+  edge, with the one you are reading drawn longer. Hovering shows the messages, and clicking one
+  scrolls straight to it. It hides in narrow panes.
+- **Shell commands in the chat with `!`.** In a chat, a message that starts with `!` (such as
+  `!git status`) runs as a terminal command in the chat's folder instead of going to the agent,
+  with the same shell a new terminal would start. The thread shows the command, how it ended and
+  what it printed (the last 64 KB, without colors), and the agent gets that output with your next
+  message, so you can ask about it. A command stops after 2 minutes, and Stop ends it earlier;
+  messages sent while it runs wait for it. The composer turns into shell mode as soon as you
+  type `!`.
+- **Quick shell.** A shell button in the chat header, `/shell` and Ctrl+Shift+` (the key left of
+  1) open a plain shell in a new pane of the project, in the chat's folder. Outside the chat view
+  the shortcut opens it in the active project's folder.
 - **`/reload-plugins` in the chat.** Claude chats now offer `/reload-plugins`: it reloads the
   plugins of the running conversation and refreshes its commands, subagents and MCP servers,
   without restarting the chat.

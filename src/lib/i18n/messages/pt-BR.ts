@@ -2296,6 +2296,7 @@ export const ptBR: Record<MessageKey, string> = {
   'ui.titlebar.removeFromTopbar': 'Remover da topbar',
   'ui.titlebar.removeNameFromTopbar': 'Remover {name} da topbar',
   'ui.titlebar.pinTab': 'Fixar tab',
+  'ui.titlebar.renameTab': 'Renomear tab',
   'ui.titlebar.unpinTab': 'Desafixar tab',
   'ui.titlebar.moveTabLeft': 'Mover para a esquerda',
   'ui.titlebar.moveTabRight': 'Mover para a direita',
@@ -2610,6 +2611,9 @@ export const ptBR: Record<MessageKey, string> = {
   'ui.sidebar.confirmDeleteGroupCascade':
     'Apagar grupo "{name}" e os {count} projeto(s) dentro? Não dá pra desfazer.',
   'ui.sidebar.rename': 'Renomear',
+  'ui.sidebar.openPickedTogether': 'Abrir os {count} chats juntos numa nova tab',
+  'ui.sidebar.addPickedToCurrent': 'Adicionar os {count} chats à tela atual',
+  'ui.sidebar.clearPicked': 'Limpar seleção',
   'ui.sidebar.hideFromSplit': 'Fechar split e parar PTY',
   'ui.sidebar.showInSplit': 'Mostrar no split',
   'ui.sidebar.minimizeTerminal': 'Minimizar (continua rodando em segundo plano)',
