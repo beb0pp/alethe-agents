@@ -1,4 +1,4 @@
-import { message } from '@tauri-apps/plugin-dialog'
+import { confirm, message } from '@tauri-apps/plugin-dialog'
 import {
   Download,
   FileArchive,
@@ -233,7 +233,10 @@ export function MainMenu() {
               filters: [{ name: t('menu.backupFilter'), extensions: ['zip'] }],
             })
             if (!target) return
-            const includeAgentSessions = window.confirm(t('menu.confirmIncludeAgentSessions'))
+            const includeAgentSessions = await confirm(t('menu.confirmIncludeAgentSessions'), {
+              title: t('menu.exportBackupTitle'),
+              kind: 'info',
+            })
             announceBackup(await exportProfileState(target, undefined, { includeAgentSessions }))
           })
         }
