@@ -66,6 +66,12 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
 - **Larger Settings on big screens.** Settings opens large when it starts on Playbooks, and on
   screens wider than 1440px or taller than 900px a button next to Close maximizes or restores any
   page. Your choice is kept across pages and the next time Settings opens.
+- **Suspend idle agents (opt-in).** Preferences › Terminal › Memory monitoring can end Claude Code
+  and Codex tabs that printed nothing for a set time (15 minutes by default) outside the pane you
+  are in, freeing the 300–600 MB each one holds. The pane says it was suspended to free memory, and
+  Resume picks up the same conversation; switching back to its project or tab leaves it suspended
+  until you press Resume. Shells, working agents and planners with running workers
+  are never touched; when memory runs low, the 5-minute limit applies. Off unless you turn it on.
 
 ### Changed
 
