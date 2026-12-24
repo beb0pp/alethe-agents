@@ -39,6 +39,9 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 - `pending` · `ui` · feat(terminal): continue an existing chat from New terminal
   - Files: `src/components/modals/panes/ResumeChatField.tsx`, `src/components/modals/panes/newTerminalResume.ts`, `src/components/modals/sessions/useAgentSessions.ts`
   - Mac port: in New terminal, for Claude Code and Codex in terminal mode, "Continue an existing chat" loads the chats saved for the chosen folder (the same list as Recent chats) with a search on title, first message and ID. Picking one creates the pane in that folder without auto-isolation (a new worktree would not find the chat), named after the chat, with the tab's session id set so it launches with resume. Changing agent or folder drops the pick.
+- `pending` · `ui` · feat(backup): find missing project folders after importing a backup
+  - Files: `src/lib/projects/backupFolders.ts`, `src/lib/projects/relocate.ts`, `src/stores/projectsStore.projectSlices.ts`, `src/components/MainMenu/index.tsx`
+  - Mac port: before exporting the active profile, fill `githubUrl` from `git remote get-url origin` for projects without one. After an import, set `pendingRelocation.originalPath` = `defaultCwd` on each project whose folder does not exist and say how many (existing fields, no format change). Relocating a project also rewrites the `cwd` of its terminals and sub-tabs that were inside the old folder (case-insensitive on Windows paths).
 
 - `pending` · `ui` · fix(terminal): open the link actions menu for OSC 8 hyperlinks
   - Files: `src/components/XTermView/useXtermSession.ts`

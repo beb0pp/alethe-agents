@@ -15,6 +15,10 @@ Notable user-facing changes to **Alethe** are documented here. The format is bas
 - **Continue an existing chat from New terminal.** When you open a Claude Code or Codex terminal,
   Continue an existing chat lists the saved chats for the chosen folder, searchable by name, first
   message or ID. Pick one and the new pane resumes it, with no `--resume` to type.
+- **Importing a backup on another machine finds missing folders.** Projects whose folder does not
+  exist on this machine are marked after the import, and their settings offer to locate the folder
+  or clone it again. Exports now record each project's repository URL so the clone works, and
+  locating a project's folder also moves the chats that were inside it.
 - **Rename a top-bar tab.** Double-click a tab, or choose Rename tab in its menu, to give it your
   own name, such as a tab that brings together chats from two projects. The name stays when chats
   are added to the tab; clear it to go back to the automatic name.
